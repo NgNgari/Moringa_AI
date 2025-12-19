@@ -1,0 +1,249 @@
+:root {
+  --primary-color: #6c5ce7;
+  --secondary-color: #a29bfe;
+  --bg-color: #f0f3f8;
+  --card-bg: #ffffff;
+  --text-color: #2d3436;
+  --income-color: #00b894;
+  --expense-color: #ff7675;
+  --font-family: 'Outfit', sans-serif;
+}
+
+* {
+  box_sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.balance-card {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+  margin-bottom: 20px;
+}
+
+.balance-card h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.balance-card p {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 15px;
+}
+
+.card {
+  background: var(--card-bg);
+  flex: 1;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.card h3 {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-bottom: 5px;
+}
+
+.card p {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.card.income p {
+  color: var(--income-color);
+}
+
+.card.expense p {
+  color: var(--expense-color);
+}
+
+.transaction-form {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.transaction-form h3 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.form-group,
+.form-control {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  color: #636e72;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dfe6e9;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn:hover {
+  background-color: #554aca;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.transaction-history h3 {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  border-bottom: 1px solid #dfe6e9;
+  padding-bottom: 10px;
+}
+
+.list {
+  list-style-type: none;
+}
+
+.list li {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.list li.plus {
+  border-right: 5px solid var(--income-color);
+}
+
+.list li.minus {
+  border-right: 5px solid var(--expense-color);
+}
+
+.delete-btn {
+  cursor: pointer;
+  background-color: #ff7675;
+  color: #fff;
+  border: 0;
+  font-size: 1.2rem;
+  line-height: 20px;
+  padding: 2px 8px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-100%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.list li:hover .delete-btn {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.list li:hover {
+  padding-left: 50px;
+  /* Space for delete button */
+  transition: padding-left 0.3s ease;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-info span {
+  font-size: 0.85rem;
+  color: #b2bec3;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dfe6e9;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  transition: border-color 0.3s;
+  margin-bottom: 5px;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
